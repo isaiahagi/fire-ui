@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-fire-element="ember" data-fire-shape="round">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Fire UI components and copy their HTML or an agent-ready prompt.">
+  <title>Component catalog · Fire UI</title>
+  <link rel="icon" href="../brand/fire-ui.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/fire.css">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <a class="catalog-skip" href="#catalog">Skip to catalog</a>
+  <header class="catalog-header">
+    <a href="./" class="catalog-brand"><img src="../brand/fire-ui.svg" alt="" width="34" height="34"> Fire UI</a>
+    <a class="fire-btn fire-btn--ghost fire-btn--sm" href="./#skill">Install the skill</a>
+  </header>
+  <main class="catalog" id="catalog">
+    <header class="catalog-intro">
+      <p class="catalog-kicker"><svg aria-hidden="true"><use href="#i-layers"></use></svg> Component library</p>
+      <h1>Build with the elements.</h1>
+      <p>Try each component live. Copy the HTML into your project, or give your agent a prompt that includes the behavior and accessibility details.</p>
+    </header>
+    <noscript><p>Enable JavaScript to browse the live catalog, or open the <a href="https://github.com/isaiahagi/fire-ui/blob/main/demo/js/recipes.mjs">recipe source</a>.</p></noscript>
+    <div class="catalog-grid" id="catalog-ui" hidden>
+      <nav class="catalog-nav" aria-label="Components">
+        <label for="recipe-search">Find a component</label>
+        <div class="fire-search">
+          <svg aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="recipe-search" placeholder="Search the kit">
+        </div>
+        <label for="recipe-category">Category</label>
+        <div class="catalog-select fire-select"><select id="recipe-category"></select></div>
+        <p id="recipe-count" role="status"></p>
+        <ul id="recipe-list"></ul>
+      </nav>
+      <article class="catalog-detail" aria-labelledby="recipe-title">
+        <div class="catalog-detail__head">
+          <span class="fire-badge" id="recipe-tag"></span>
+          <h2 id="recipe-title"></h2>
+          <p id="recipe-description"></p>
+        </div>
+        <div class="catalog-preview" id="recipe-preview" aria-label="Live preview"></div>
+        <div class="catalog-source">
+          <fieldset id="source-mode">
+            <legend class="fire-sr-only">Copy format</legend>
+            <label><input type="radio" name="format" value="html" checked><span>HTML</span></label>
+            <label><input type="radio" name="format" value="prompt"><span>Agent prompt</span></label>
+          </fieldset>
+          <button class="fire-btn fire-btn--glass fire-btn--sm" type="button" id="recipe-copy">
+            <span class="fire-btn__icon"><svg aria-hidden="true"><use href="#i-copy"></use></svg></span>
+            <span id="copy-label">Copy HTML</span>
+          </button>
+          <label class="fire-sr-only" for="recipe-source">Recipe source</label>
+          <textarea id="recipe-source" readonly spellcheck="false"></textarea>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <p class="catalog-deps" id="recipe-dependency"></p>
+      </article>
+    </div>
+  </main>
+  <script src="js/sprite.js"></script>
+  <script src="../dist/fire.js"></script>
+  <script type="module" src="js/catalog.mjs"></script>
+</body>
+</html>
