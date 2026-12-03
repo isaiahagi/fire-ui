@@ -35,7 +35,7 @@ const server = createServer(async (req, res) => {
     }
     const publicFiles = new Set(["/README.md", "/SKILL.md", "/LICENSE"]);
     const normalized = path.posix.normalize(url.replaceAll("\\", "/"));
-    if (!/^\/(?:demo|dist|skills)\//.test(normalized) && !publicFiles.has(normalized)) {
+    if (!/^\/(?:brand|demo|dist|skills)\//.test(normalized) && !publicFiles.has(normalized)) {
       res.writeHead(404);
       res.end();
       return;
