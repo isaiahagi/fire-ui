@@ -25,6 +25,12 @@ test("demo icon references resolve to bundled Lucide symbols", async () => {
 
 test("installable skill includes its linked recipes", async () => {
   const skill = await read("skills/fire-ui/SKILL.md");
-  assert.match(skill, /^---\nname: fire-ui\ndescription:/);
+  assert.match(skill, /^---\r?\nname: fire-ui\r?\ndescription:/);
   assert.match(await read("skills/fire-ui/references/recipes.md"), /prefers-reduced-motion/);
+});
+
+test("generated CSS uses consistent LF line endings", async () => {
+  for (const file of ["fire.css", "fire.min.css", "fire.tokens.css"]) {
+    assert.doesNotMatch(await read(`dist/${file}`), /\r/, file);
+  }
 });
