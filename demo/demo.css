@@ -1,10 +1,10 @@
 /* ==========================================================================
    Fire UI · demo site
    Only layout + demo chrome lives here. Every component style comes from
-   ../../dist/fire.css (the shipped library).
+   ../dist/fire.css (the shipped library).
    ========================================================================== */
 
-@import url("../../dist/fire.css");
+@import url("../dist/fire.css");
 
 :root {
   --page-max: 1200px;

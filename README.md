@@ -6,6 +6,8 @@ Rounded controls, layered glass, and animated Ember, Tide, and Aurora surfaces. 
 
 **Start with:** [Use the kit](#use-the-kit) · [Install the agent skill](#install-the-agent-skill) · [Design research](docs/design-research.md) · [Roadmap](docs/roadmap.md)
 
+**Static hosting:** `npm run build:site` exports the showcase and catalog. See [publishing instructions](docs/publishing.md).
+
 ```sh
 npm ci
 npm run build

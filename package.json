@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:site": "npm run build && node scripts/export-site.mjs",
     "dev": "node scripts/serve.mjs",
     "typecheck": "tsc -p examples/typescript/tsconfig.json",
     "check": "npm run build && npm run typecheck",
