@@ -108,6 +108,49 @@ export const recipes = [
 </div>`,
     prompt: "Build a Fire UI status badge set for Published, Needs review, and Draft. Use text in every badge, reserve stronger colors for important states, and verify contrast against both dark and light surfaces.",
   },
+  {
+    id: "choice-cards", name: "Choice cards", category: "Controls", material: "tide",
+    description: "Full-width radio options with room for a short explanation.",
+    dependency: "CSS only. Give each group a unique radio name. Tab into the group and use the arrow keys to change the selection.",
+    html: `<fieldset class="fire-choice">
+  <legend>Playback quality</legend>
+  <label class="fire-choice__item">
+    <input class="fire-sr-only" type="radio" name="quality" value="auto" checked>
+    <span class="fire-choice__body">
+      <span><strong>Automatic</strong><span class="fire-choice__caption">Adjust to your connection</span></span>
+      <span class="fire-choice__indicator" aria-hidden="true"></span>
+    </span>
+  </label>
+  <label class="fire-choice__item">
+    <input class="fire-sr-only" type="radio" name="quality" value="high">
+    <span class="fire-choice__body">
+      <span><strong>High quality</strong><span class="fire-choice__caption">Use more data for clearer sound</span></span>
+      <span class="fire-choice__indicator" aria-hidden="true"></span>
+    </span>
+  </label>
+</fieldset>`,
+    prompt: "Build two Fire UI Tide choice cards for playback quality. Use radios with one shared group name, a fieldset legend, and a full-width label for each option. Preserve native keyboard navigation and show selection with shape as well as color.",
+  },
+  {
+    id: "activity-timeline", name: "Activity timeline", category: "Feedback", material: "aurora",
+    description: "A compact chronological list with a clearly marked current step.",
+    dependency: "CSS only. Keep events in chronological order and use a machine-readable datetime on each timestamp.",
+    html: `<ol class="fire-activity" role="list" aria-label="Export timeline">
+  <li class="fire-activity__item">
+    <span class="fire-activity__marker" aria-hidden="true"></span>
+    <div><strong>Export requested</strong><p><time datetime="09:12">9:12 AM</time></p></div>
+  </li>
+  <li class="fire-activity__item">
+    <span class="fire-activity__marker" aria-hidden="true"></span>
+    <div><strong>Assets prepared</strong><p><time datetime="09:14">9:14 AM</time></p></div>
+  </li>
+  <li class="fire-activity__item" aria-current="step">
+    <span class="fire-activity__marker" aria-hidden="true"></span>
+    <div><strong>Packaging in progress</strong><p><time datetime="09:15">9:15 AM</time></p></div>
+  </li>
+</ol>`,
+    prompt: "Build a Fire UI Aurora export timeline as a semantic ordered list. Give each event a timestamp using time and datetime. Mark only the active event with aria-current=step, and make its state clear in text, not just the marker color.",
+  },
 ];
 
 export function filterRecipes({ query = "", category = "All" } = {}) {
