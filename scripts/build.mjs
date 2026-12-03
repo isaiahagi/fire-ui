@@ -24,6 +24,8 @@ const ORDER = [
   "components/overlay.css",
   "components/nav.css",
   "components/feedback.css",
+  "components/choice.css",
+  "components/activity.css",
 ];
 
 const banner = `/*!

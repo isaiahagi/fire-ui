@@ -32,7 +32,7 @@ Copy `dist/fire.css` and `dist/fire.js` into your project, or use `dist/fire.tok
 <script src="./fire.js" defer></script>
 ```
 
-- **Components:** buttons, forms, switches, ranges, progress, glass cards, navigation, sheets, toasts, callouts and native disclosures.
+- **Components:** buttons, forms, switches, ranges, progress, glass cards, navigation, sheets, toasts, callouts, native disclosures, choice cards, and activity timelines.
 - **TypeScript:** import `dist/fire.esm.js` with its adjacent declaration file. See [example](examples/typescript/theme.ts).
 - **iOS:** add [FirePaletteView.swift](examples/swiftui/FirePaletteView.swift) to an iOS 17+ SwiftUI target and present `FirePaletteView()`. No Xcode project is bundled.
 
