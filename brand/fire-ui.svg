@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Fire UI: an ember inside a rounded tile</title>
+  <defs>
+    <linearGradient id="tile" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#ffb666"/>
+      <stop offset=".52" stop-color="#f65a35"/>
+      <stop offset="1" stop-color="#ad1641"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff9e9"/>
+      <stop offset="1" stop-color="#ffe4a7"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="33" fill="#391122"/>
+  <rect x="8" y="8" width="112" height="112" rx="31" fill="url(#tile)"/>
+  <path d="M33 14h62c9 0 15 5 19 11" fill="none" stroke="#fff8ed" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+  <path fill="url(#flame)" fill-rule="evenodd" d="M66 25c1 15 10 22 17 31 5 6 9 13 9 21a28 28 0 1 1-56 0c0-10 5-19 12-26-1 8 2 11 6 13-4-15 0-26 12-39ZM65 67c1 7-3 9-6 13-6 8-3 16 5 16 7 0 11-6 9-13-1-6-5-11-8-16Z"/>
+</svg>

@@ -1,6 +1,10 @@
+<img src="brand/fire-ui.svg" alt="Fire UI ember mark" width="88" height="88">
+
 # Fire UI
 
 Rounded controls, layered glass, and animated Ember, Tide, and Aurora surfaces. The web kit uses plain HTML, CSS and JavaScript, with optional TypeScript declarations.
+
+**Start with:** [Use the kit](#use-the-kit) · [Install the agent skill](#install-the-agent-skill) · [Design research](docs/design-research.md) · [Roadmap](docs/roadmap.md)
 
 ```sh
 npm ci
