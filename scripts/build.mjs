@@ -25,6 +25,7 @@ const ORDER = [
   "components/nav.css",
   "components/feedback.css",
   "components/choice.css",
+  "components/activity.css",
 ];
 
 const banner = `/*!

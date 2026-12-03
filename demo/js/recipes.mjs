@@ -131,6 +131,26 @@ export const recipes = [
 </fieldset>`,
     prompt: "Build two Fire UI Tide choice cards for playback quality. Use radios with one shared group name, a fieldset legend, and a full-width label for each option. Preserve native keyboard navigation and show selection with shape as well as color.",
   },
+  {
+    id: "activity-timeline", name: "Activity timeline", category: "Feedback", material: "aurora",
+    description: "A compact chronological list with a clearly marked current step.",
+    dependency: "CSS only. Keep events in chronological order and use a machine-readable datetime on each timestamp.",
+    html: `<ol class="fire-activity" role="list" aria-label="Export timeline">
+  <li class="fire-activity__item">
+    <span class="fire-activity__marker" aria-hidden="true"></span>
+    <div><strong>Export requested</strong><p><time datetime="09:12">9:12 AM</time></p></div>
+  </li>
+  <li class="fire-activity__item">
+    <span class="fire-activity__marker" aria-hidden="true"></span>
+    <div><strong>Assets prepared</strong><p><time datetime="09:14">9:14 AM</time></p></div>
+  </li>
+  <li class="fire-activity__item" aria-current="step">
+    <span class="fire-activity__marker" aria-hidden="true"></span>
+    <div><strong>Packaging in progress</strong><p><time datetime="09:15">9:15 AM</time></p></div>
+  </li>
+</ol>`,
+    prompt: "Build a Fire UI Aurora export timeline as a semantic ordered list. Give each event a timestamp using time and datetime. Mark only the active event with aria-current=step, and make its state clear in text, not just the marker color.",
+  },
 ];
 
 export function filterRecipes({ query = "", category = "All" } = {}) {
