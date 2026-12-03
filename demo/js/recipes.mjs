@@ -108,6 +108,29 @@ export const recipes = [
 </div>`,
     prompt: "Build a Fire UI status badge set for Published, Needs review, and Draft. Use text in every badge, reserve stronger colors for important states, and verify contrast against both dark and light surfaces.",
   },
+  {
+    id: "choice-cards", name: "Choice cards", category: "Controls", material: "tide",
+    description: "Full-width radio options with room for a short explanation.",
+    dependency: "CSS only. Give each group a unique radio name. Tab into the group and use the arrow keys to change the selection.",
+    html: `<fieldset class="fire-choice">
+  <legend>Playback quality</legend>
+  <label class="fire-choice__item">
+    <input class="fire-sr-only" type="radio" name="quality" value="auto" checked>
+    <span class="fire-choice__body">
+      <span><strong>Automatic</strong><span class="fire-choice__caption">Adjust to your connection</span></span>
+      <span class="fire-choice__indicator" aria-hidden="true"></span>
+    </span>
+  </label>
+  <label class="fire-choice__item">
+    <input class="fire-sr-only" type="radio" name="quality" value="high">
+    <span class="fire-choice__body">
+      <span><strong>High quality</strong><span class="fire-choice__caption">Use more data for clearer sound</span></span>
+      <span class="fire-choice__indicator" aria-hidden="true"></span>
+    </span>
+  </label>
+</fieldset>`,
+    prompt: "Build two Fire UI Tide choice cards for playback quality. Use radios with one shared group name, a fieldset legend, and a full-width label for each option. Preserve native keyboard navigation and show selection with shape as well as color.",
+  },
 ];
 
 export function filterRecipes({ query = "", category = "All" } = {}) {
