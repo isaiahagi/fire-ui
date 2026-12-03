@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Fire UI · surfaces that arrive
+   Sheets, dialogs, toasts, tooltips, menus.
+   All motion is transform/opacity only — 60fps or it doesn't ship.
+   ========================================================================== */
+
+/* ---------- Scrim ------------------------------------------------------ */
+
+.fire-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--fire-z-sheet);
+  background: rgb(4 5 8 / 0.55);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+  opacity: 0;
+  transition: opacity var(--fire-dur-base) var(--fire-ease-out);
+  animation: fire-fade-in var(--fire-dur-base) var(--fire-ease-out) forwards;
+}
+
+@keyframes fire-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+[data-fire-scheme="light"] .fire-scrim { background: rgb(16 20 30 / 0.32); }
+
+/* ---------- Sheet (mobile bottom sheet / macOS panel) ------------------ */
+
+.fire-sheet {
+  position: fixed;
+  z-index: calc(var(--fire-z-sheet) + 1);
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: min(560px, 100%);
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--fire-safe-bottom);
+  border-radius: var(--fire-radius-2xl) var(--fire-radius-2xl) 0 0;
+  background: var(--fire-glass-fill), var(--fire-canvas-2);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  backdrop-filter: blur(40px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 -1px 0 rgb(255 255 255 / 0.06),
+    0 -30px 80px -20px rgb(0 0 0 / 0.7);
+  animation: fire-sheet-in 520ms var(--fire-ease-standard);
+  will-change: transform;
+}
+
+@keyframes fire-sheet-in {
+  from { transform: translateY(102%); }
+  to { transform: translateY(0); }
+}
+
+.fire-sheet[data-closing="true"] {
+  animation: fire-sheet-out 300ms var(--fire-ease-in) forwards;
+}
+
+@keyframes fire-sheet-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(102%); }
+}
+
+.fire-sheet__handle {
+  width: 38px;
+  height: 5px;
+  margin: var(--fire-space-2) auto var(--fire-space-1);
+  border-radius: var(--fire-radius-pill);
+  background: var(--fire-hairline-strong);
+  flex: none;
+}
+
+.fire-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fire-space-3);
+  padding: var(--fire-space-3) var(--fire-space-5);
+  flex: none;
+}
+
+.fire-sheet__title {
+  font-size: var(--fire-text-lg);
+  font-weight: var(--fire-weight-semibold);
+  letter-spacing: -0.015em;
+}
+
+.fire-sheet__body {
+  padding: var(--fire-space-2) var(--fire-space-5) var(--fire-space-5);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.fire-sheet__body--pad { padding-top: var(--fire-space-4); }
+
+.fire-sheet__foot {
+  display: flex;
+  gap: var(--fire-space-2);
+  padding: var(--fire-space-3) var(--fire-space-5) calc(var(--fire-space-4) + var(--fire-safe-bottom));
+  border-top: 1px solid var(--fire-hairline);
+  flex: none;
+}
+
+/* Desktop variant: a centred floating panel, not a phone sheet */
+.fire-sheet--center {
+  bottom: auto;
+  top: 50%;
+  width: min(520px, calc(100vw - 2rem));
+  max-height: min(82dvh, 720px);
+  border-radius: var(--fire-radius-2xl);
+  animation: fire-panel-in 360ms var(--fire-ease-out);
+  transform: translateY(-50%);
+}
+
+@keyframes fire-panel-in {
+  from { opacity: 0; transform: translateY(-48%) scale(0.96); }
+  to   { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+.fire-sheet--center[data-closing="true"] {
+  animation: fire-panel-out 220ms var(--fire-ease-in) forwards;
+}
+
+@keyframes fire-panel-out {
+  from { opacity: 1; transform: translateY(-50%) scale(1); }
+  to   { opacity: 0; transform: translateY(-48%) scale(0.97); }
+}
+
+/* ---------- Toast ------------------------------------------------------ */
+
+.fire-toasts {
+  position: fixed;
+  z-index: var(--fire-z-toast);
+  top: calc(var(--fire-space-4) + var(--fire-safe-top));
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fire-space-2);
+  pointer-events: none;
+  padding-inline: var(--fire-space-4);
+}
+
+.fire-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--fire-space-3);
+  max-width: min(440px, 100%);
+  padding: var(--fire-space-3) var(--fire-space-4) var(--fire-space-3) var(--fire-space-3);
+  border-radius: var(--fire-radius-pill);
+  color: var(--fire-text);
+  font-size: var(--fire-text-sm);
+  font-weight: var(--fire-weight-medium);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.07));
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  backdrop-filter: blur(30px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.36),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 20px 50px -20px rgb(0 0 0 / 0.75);
+  pointer-events: auto;
+  animation: fire-toast-in 460ms var(--fire-ease-spring);
+}
+
+.fire-toast[data-closing="true"] {
+  animation: fire-toast-out 220ms var(--fire-ease-in) forwards;
+}
+
+@keyframes fire-toast-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fire-toast-out {
+  to { opacity: 0; transform: translateY(-10px) scale(0.96); }
+}
+
+.fire-toast__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--fire-accent-soft);
+  color: var(--fire-accent);
+}
+
+.fire-toast__icon svg { width: 15px; height: 15px; }
+.fire-toast--success .fire-toast__icon { background: rgb(var(--fire-success-rgb) / 0.18); color: var(--fire-success); }
+.fire-toast--danger .fire-toast__icon { background: rgb(var(--fire-danger-rgb) / 0.18); color: var(--fire-danger); }
+
+/* ---------- Tooltip ---------------------------------------------------- */
+
+.fire-tooltip {
+  position: absolute;
+  z-index: var(--fire-z-tooltip);
+  padding: 6px 10px;
+  border-radius: var(--fire-radius-pill);
+  font-size: var(--fire-text-xs);
+  font-weight: var(--fire-weight-medium);
+  color: var(--fire-text);
+  white-space: nowrap;
+  background: rgb(20 22 28 / 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), var(--fire-shadow-md);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition:
+    opacity var(--fire-dur-fast) linear,
+    transform var(--fire-dur-fast) var(--fire-ease-spring);
+}
+
+[data-tip] { position: relative; }
+[data-tip]:hover .fire-tooltip,
+[data-tip]:focus-visible .fire-tooltip { opacity: 1; transform: translateY(0) scale(1); }
+
+.fire-tooltip[data-pos="top"] {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* ---------- Menu / popover -------------------------------------------- */
+
+.fire-menu {
+  min-width: 210px;
+  padding: 6px;
+  border-radius: var(--fire-radius-lg);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05));
+  -webkit-backdrop-filter: blur(34px) saturate(200%);
+  backdrop-filter: blur(34px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 30px 70px -24px rgb(0 0 0 / 0.8);
+  animation: fire-menu-in 220ms var(--fire-ease-out);
+  transform-origin: top left;
+}
+
+@keyframes fire-menu-in {
+  from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.fire-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--fire-space-3);
+  width: 100%;
+  padding: 9px var(--fire-space-3);
+  border-radius: var(--fire-radius-xs);
+  font-size: var(--fire-text-sm);
+  color: var(--fire-text);
+  text-align: start;
+  transition: background-color var(--fire-dur-instant) linear;
+}
+
+.fire-menu__item:hover,
+.fire-menu__item:focus-visible { background: var(--fire-accent-soft); }
+
+.fire-menu__item kbd {
+  margin-inline-start: auto;
+  font-family: var(--fire-font-sans);
+  font-size: 10px;
+  color: var(--fire-text-tertiary);
+}
+
+.fire-menu__sep {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--fire-hairline);
+}
+
+/* ---------- Command palette ------------------------------------------- */
+
+.fire-palette {
+  position: fixed;
+  z-index: var(--fire-z-tooltip);
+  top: 12dvh;
+  left: 50%;
+  translate: -50% 0;
+  width: min(620px, calc(100vw - 2rem));
+  border-radius: var(--fire-radius-xl);
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.045)), rgb(14 16 22 / 0.72);
+  -webkit-backdrop-filter: blur(44px) saturate(200%);
+  backdrop-filter: blur(44px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 60px 140px -40px rgb(0 0 0 / 0.85);
+  overflow: hidden;
+  animation: fire-palette-in 280ms var(--fire-ease-out);
+}
+
+@keyframes fire-palette-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fire-palette__input {
+  display: flex;
+  align-items: center;
+  gap: var(--fire-space-3);
+  padding: var(--fire-space-4) var(--fire-space-5);
+  border-bottom: 1px solid var(--fire-hairline);
+  color: var(--fire-text-tertiary);
+}
+
+.fire-palette__input input {
+  flex: 1;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: var(--fire-text-lg);
+  color: var(--fire-text);
+}
+
+.fire-palette__results {
+  max-height: min(52dvh, 420px);
+  overflow: auto;
+  padding: var(--fire-space-2);
+}
+
+.fire-palette__group {
+  padding: var(--fire-space-3) var(--fire-space-3) var(--fire-space-1);
+  font-size: var(--fire-text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--fire-tracking-caps);
+  color: var(--fire-text-tertiary);
+  font-weight: var(--fire-weight-semibold);
+}
+
+.fire-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--fire-space-3);
+  width: 100%;
+  padding: 10px var(--fire-space-3);
+  border-radius: var(--fire-radius-sm);
+  color: var(--fire-text);
+  font-size: var(--fire-text-md);
+  text-align: start;
+}
+
+.fire-palette__item[aria-selected="true"],
+.fire-palette__item:hover {
+  background: rgb(var(--fire-accent-rgb) / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(var(--fire-accent-rgb) / 0.22);
+}
+
+.fire-palette__item .fire-badge { margin-inline-start: auto; }

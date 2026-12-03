@@ -1,0 +1,55 @@
+.fire-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--fire-radius-card);
+  background: var(--fire-surface-2);
+  border: 1px solid var(--fire-hairline-strong);
+}
+.fire-callout__icon {
+  width: 2.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--fire-text);
+  background: var(--fire-accent-soft);
+}
+.fire-callout__icon svg { width: 1.15rem; }
+.fire-callout p { color: var(--fire-text-secondary); margin-top: .2rem; }
+
+.fire-disclosure {
+  border-radius: var(--fire-radius-card);
+  border: 1px solid var(--fire-hairline-strong);
+  background: var(--fire-surface);
+}
+.fire-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  border-radius: inherit;
+  list-style: none;
+}
+.fire-disclosure > summary::-webkit-details-marker { display: none; }
+.fire-disclosure > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.fire-disclosure > summary svg { width: 1rem; transition: transform var(--fire-dur-base) var(--fire-ease-standard); }
+.fire-disclosure[open] > summary svg { transform: rotate(180deg); }
+.fire-disclosure__body { padding: 0 1rem 1rem; color: var(--fire-text-secondary); }
+
+.fire-sheet__foot > .fire-btn { flex: 1; width: auto; }
+.fire-ring__fill { --_ring-val: inherit; }
+.fire-btn--primary, .fire-avatar { --fire-text-on-accent: var(--fire-accent-ink); }
+.fire-toast { background: var(--fire-glass-fill), var(--fire-surface-solid); }
+.fire-btn:focus-visible, .fire-icon-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .fire-toast, .fire-sheet, .fire-sheet[data-closing="true"], .fire-toast[data-closing="true"],
+  .fire-menu, .fire-palette, .fire-scrim, .fire-progress--indeterminate .fire-progress__fill,
+  .fire-btn[aria-busy="true"]::after, .fire-ripple-ring, .fire-ripple-ring::after { animation-duration: 1ms; animation-iteration-count: 1; }
+  .fire-btn:hover, .fire-icon-btn:hover, .fire-dock__item:hover { transform: none; }
+}

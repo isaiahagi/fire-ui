@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Fire UI · base
+   A light reset, type, and the utilities the kit actually needs.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Authors override `hidden` with display rules far too easily. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--fire-font-sans);
+  font-size: var(--fire-text-md);
+  line-height: var(--fire-leading-normal);
+  letter-spacing: var(--fire-tracking-body);
+  color: var(--fire-text);
+  background: var(--fire-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  overscroll-behavior-y: none;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-weight: var(--fire-weight-semibold);
+  letter-spacing: var(--fire-tracking-title);
+  line-height: var(--fire-leading-snug);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fire-text-4xl); letter-spacing: var(--fire-tracking-display); }
+h2 { font-size: var(--fire-text-3xl); letter-spacing: var(--fire-tracking-display); }
+h3 { font-size: var(--fire-text-xl); }
+h4 { font-size: var(--fire-text-lg); }
+
+p { text-wrap: pretty; }
+
+a {
+  color: var(--fire-accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+strong, b { font-weight: var(--fire-weight-semibold); }
+small { font-size: var(--fire-text-sm); }
+
+code, kbd, pre, samp {
+  font-family: var(--fire-font-mono);
+  font-size: 0.9em;
+}
+
+img, svg, canvas, video {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--fire-focus-ring);
+}
+
+::selection {
+  background: rgb(var(--fire-accent-rgb) / 0.32);
+  color: #fff;
+}
+
+/* Thin, round scrollbars — on-brand, never chunky. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.fire-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fire-stack { display: flex; flex-direction: column; gap: var(--fire-space-4); }
+.fire-row { display: flex; align-items: center; gap: var(--fire-space-3); }
+.fire-row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--fire-space-3); }
+.fire-wrap { flex-wrap: wrap; }
+.fire-grow { flex: 1 1 auto; min-width: 0; }
+.fire-center { display: grid; place-items: center; }
+
+.fire-caps {
+  font-size: var(--fire-text-xs);
+  font-weight: var(--fire-weight-semibold);
+  letter-spacing: var(--fire-tracking-caps);
+  text-transform: uppercase;
+  color: var(--fire-text-tertiary);
+}
+
+.fire-muted { color: var(--fire-text-secondary); }
+.fire-dim { color: var(--fire-text-tertiary); }
+.fire-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fire-display {
+  font-family: var(--fire-font-round);
+  font-size: clamp(var(--fire-text-4xl), 6vw, var(--fire-text-5xl));
+  font-weight: var(--fire-weight-bold);
+  letter-spacing: var(--fire-tracking-display);
+  line-height: var(--fire-leading-tight);
+}
+
+.fire-gradient-text {
+  background: var(--fire-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Full-bleed ambient backdrop used by demo surfaces */
+.fire-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgb(var(--fire-accent-rgb) / 0.14), transparent 60%),
+    radial-gradient(80% 60% at 100% 100%, rgb(var(--fire-accent-2-rgb) / 0.12), transparent 65%),
+    var(--fire-canvas);
+}
+
+.fire-hide-scrollbar { scrollbar-width: none; }
+.fire-hide-scrollbar::-webkit-scrollbar { display: none; }

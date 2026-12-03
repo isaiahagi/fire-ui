@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Fire UI · controls that move
+   Switch, slider, progress. All round, all springy, all keyboard-safe.
+   ========================================================================== */
+
+/* ---------- Switch ---------------------------------------------------- */
+
+.fire-switch {
+  --_w: 52px;
+  --_h: 32px;
+  --_pad: 3px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: var(--_w);
+  height: var(--_h);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fire-switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.fire-switch__track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--fire-radius-pill);
+  background: var(--fire-surface-2);
+  box-shadow:
+    inset 0 0 0 1px var(--fire-hairline),
+    inset 0 2px 5px rgb(0 0 0 / 0.22);
+  transition:
+    background var(--fire-dur-base) var(--fire-ease-out),
+    box-shadow var(--fire-dur-base) var(--fire-ease-out);
+  overflow: hidden;
+}
+
+/* the "on" fill wipes in from the left, like iOS */
+.fire-switch__track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fire-accent-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform var(--fire-dur-base) var(--fire-ease-standard),
+    opacity var(--fire-dur-fast) linear;
+}
+
+.fire-switch__thumb {
+  position: absolute;
+  top: var(--_pad);
+  left: var(--_pad);
+  width: calc(var(--_h) - var(--_pad) * 2);
+  height: calc(var(--_h) - var(--_pad) * 2);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #e9ecf2);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 2px 6px rgb(0 0 0 / 0.28),
+    0 0 0 0.5px rgb(0 0 0 / 0.06);
+  transition:
+    transform var(--fire-dur-base) var(--fire-ease-bounce),
+    width var(--fire-dur-fast) var(--fire-ease-spring);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fire-switch input:checked ~ .fire-switch__track {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 4px 14px -6px rgb(var(--fire-accent-rgb) / 0.75);
+}
+
+.fire-switch input:checked ~ .fire-switch__track::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.fire-switch input:checked ~ .fire-switch__thumb {
+  transform: translateX(calc(var(--_w) - var(--_h)));
+}
+
+/* the iOS "stretch before it snaps" detail */
+.fire-switch:active .fire-switch__thumb {
+  width: calc(var(--_h) - var(--_pad) * 2 + 6px);
+}
+.fire-switch:active input:checked ~ .fire-switch__thumb {
+  transform: translateX(calc(var(--_w) - var(--_h) - 6px));
+}
+
+.fire-switch input:focus-visible ~ .fire-switch__track {
+  box-shadow: var(--fire-focus-ring);
+}
+
+.fire-switch--lg { --_w: 62px; --_h: 38px; }
+.fire-switch--sm { --_w: 42px; --_h: 26px; }
+
+/* Row layout: label left, switch right */
+.fire-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fire-space-4);
+  padding: var(--fire-space-3) var(--fire-space-4);
+  border-radius: var(--fire-radius-lg);
+  transition: background-color var(--fire-dur-fast) linear;
+}
+
+.fire-switch-row:hover { background: var(--fire-surface); }
+
+.fire-switch-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fire-switch-row__text b { font-weight: var(--fire-weight-medium); font-size: var(--fire-text-md); }
+.fire-switch-row__text span { font-size: var(--fire-text-sm); color: var(--fire-text-tertiary); }
+
+/* ---------- Slider ---------------------------------------------------- */
+
+.fire-slider {
+  --_val: 50%;
+  --_h: 28px;
+  --_track: 8px;
+  --_thumb: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--_h);
+  cursor: pointer;
+}
+
+.fire-slider input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: var(--_track);
+  margin: 0;
+  border-radius: var(--fire-radius-pill);
+  background:
+    linear-gradient(90deg, var(--fire-accent-3), var(--fire-accent) 60%, var(--fire-accent-2)) 0 0 /
+      var(--_val) 100% no-repeat,
+    var(--fire-surface-3);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.3);
+  outline: none;
+  cursor: pointer;
+  transition: box-shadow var(--fire-dur-base) var(--fire-ease-out);
+}
+
+.fire-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #e6e9ef);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 2px 8px rgb(0 0 0 / 0.3),
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 0 18px -2px rgb(var(--fire-accent-rgb) / 0.7);
+  transition: transform var(--fire-dur-fast) var(--fire-ease-spring), box-shadow var(--fire-dur-base) var(--fire-ease-out);
+}
+
+.fire-slider input[type="range"]::-moz-range-thumb {
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #e6e9ef);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3), 0 0 18px -2px rgb(var(--fire-accent-rgb) / 0.7);
+}
+
+.fire-slider:hover input[type="range"]::-webkit-slider-thumb { transform: scale(1.08); }
+.fire-slider:active input[type="range"]::-webkit-slider-thumb { transform: scale(1.18); }
+
+.fire-slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(var(--fire-accent-rgb) / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.fire-slider input[type="range"]:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.fire-slider__ticks {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--fire-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Progress bar ---------------------------------------------- */
+
+.fire-progress {
+  --_val: 0%;
+  --_h: 8px;
+  position: relative;
+  height: var(--_h);
+  border-radius: var(--fire-radius-pill);
+  background: var(--fire-surface-3);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+  overflow: hidden;
+}
+
+.fire-progress__fill {
+  height: 100%;
+  width: var(--_val);
+  border-radius: inherit;
+  background: var(--fire-accent-gradient);
+  box-shadow: 0 0 16px -2px rgb(var(--fire-accent-rgb) / 0.8);
+  transition: width var(--fire-dur-slow) var(--fire-ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+/* travelling specular on the fill */
+.fire-progress__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  background-size: 220% 100%;
+  animation: fire-flow 2.6s linear infinite;
+}
+
+@keyframes fire-flow {
+  from { background-position: 200% 0; }
+  to   { background-position: -60% 0; }
+}
+
+.fire-progress--indeterminate .fire-progress__fill {
+  width: 38%;
+  animation: fire-indeterminate 1.6s var(--fire-ease-standard) infinite;
+}
+
+@keyframes fire-indeterminate {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+/* ---------- Progress ring --------------------------------------------- */
+
+@property --_ring-val {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.fire-ring {
+  --_ring-val: 0;
+  --_size: 56px;
+  --_thickness: 6px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  flex: none;
+}
+
+.fire-ring__track,
+.fire-ring__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--_thickness)),
+    #000 calc(100% - var(--_thickness) + 0.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--_thickness)),
+    #000 calc(100% - var(--_thickness) + 0.5px)
+  );
+}
+
+.fire-ring__track { background: var(--fire-surface-3); }
+
+.fire-ring__fill {
+  background: conic-gradient(
+    from -90deg,
+    var(--fire-accent-3) 0deg,
+    var(--fire-accent) calc(var(--_ring-val) * 0.6deg),
+    var(--fire-accent-2) calc(var(--_ring-val) * 1deg),
+    transparent calc(var(--_ring-val) * 1deg)
+  );
+  filter: drop-shadow(0 0 8px rgb(var(--fire-accent-rgb) / 0.55));
+  transition: --_ring-val var(--fire-dur-slow) var(--fire-ease-out);
+}
+
+.fire-ring__label {
+  font-size: var(--fire-text-sm);
+  font-weight: var(--fire-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.fire-ring--lg { --_size: 96px; --_thickness: 9px; }
+.fire-ring--lg .fire-ring__label { font-size: var(--fire-text-xl); }
+
+/* ---------- Meter (segmented, Apple Watch style) ---------------------- */
+
+.fire-meter {
+  --_val: 60%;
+  display: flex;
+  gap: 4px;
+  height: 10px;
+  border-radius: var(--fire-radius-pill);
+  overflow: hidden;
+}
+
+.fire-meter span {
+  flex: 1;
+  border-radius: var(--fire-radius-pill);
+  background: var(--fire-surface-3);
+  transition: background var(--fire-dur-base) var(--fire-ease-out);
+}
+
+.fire-meter span[data-on="true"] {
+  background: var(--fire-accent-gradient);
+  box-shadow: 0 0 12px -3px rgb(var(--fire-accent-rgb) / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fire-progress__fill::after { animation: none; }
+}

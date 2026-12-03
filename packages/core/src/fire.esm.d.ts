@@ -1,0 +1,25 @@
+export type ElementTheme = "ember" | "tide" | "aurora" | "glass" | "ash";
+export type Theme = { element?: ElementTheme; scheme?: "light" | "dark"; shape?: "round" | "soft" | "square"; glass?: number; radius?: number };
+export type SurfaceOptions = { mode?: "fire" | "water" | "aurora" | "ember"; speed?: number; scale?: number; contrast?: number; hot?: number; resolution?: number };
+export type Surface = { start(): void; stop(): void; destroy(): void };
+export type ToastOptions = { message: string; title?: string; variant?: "info" | "success" | "danger"; duration?: number };
+export type SpringOptions = { from?: number; to?: number; velocity?: number; stiffness?: number; damping?: number; mass?: number; precision?: number; onUpdate?: (value: number) => void; onRest?: (value: number) => void };
+export function theme(target: Element | string, config: Theme): void;
+export function toast(options: ToastOptions | string): { dismiss(): void };
+export function sheet(target: HTMLElement | string, trigger?: HTMLElement): { panel: HTMLElement; close(): void } | null;
+export function surface(canvas: HTMLCanvasElement, options?: SurfaceOptions): Surface | null;
+export function spring(options?: SpringOptions): { readonly value: number; set(next: number): void; stop(): void };
+export function ripple(host: HTMLElement, clientX: number, clientY: number): void;
+export function segmented(root: HTMLElement): void;
+export function accordion(root: HTMLElement): void;
+export function countTo(el: HTMLElement, value: number, options?: { duration?: number; decimals?: number; prefix?: string; suffix?: string }): void;
+export function init(root?: ParentNode): typeof api;
+export function refresh(root?: ParentNode): typeof api;
+declare const api: {
+  readonly version: string;
+  readonly reduceMotion: boolean;
+  theme: typeof theme; toast: typeof toast; sheet: typeof sheet; surface: typeof surface; spring: typeof spring;
+  ripple: typeof ripple; segmented: typeof segmented; accordion: typeof accordion; countTo: typeof countTo;
+  init: typeof init; refresh: typeof refresh;
+};
+export default api;

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-fire-element="tide" data-fire-shape="round">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire UI · Studio</title><link rel="stylesheet" href="demo.css"></head>
+<body>
+<main class="preview-page">
+  <a href="./">← Back to Fire UI</a>
+  <header><p class="fire-caps">Desktop webview example</p><h1>Material Studio</h1><p class="fire-muted">A workspace for choosing a surface and adjusting its density.</p></header>
+  <div class="studio-layout">
+    <aside class="fire-glass fire-card fire-stack">
+      <h2 style="font-size:1rem">Material</h2>
+      <label class="fire-field">Palette
+        <span class="fire-select"><select id="studio-theme"><option value="tide">Tide</option><option value="ember">Ember</option><option value="aurora">Aurora</option><option value="glass">Glass</option><option value="ash">Ash</option></select></span>
+      </label>
+      <label class="fire-field">Glass blur
+        <span class="fire-slider"><input id="studio-blur" type="range" min="0" max="50" value="26" data-suffix="px"></span>
+      </label>
+    </aside>
+    <article class="fire-surface fire-surface--water fire-card">
+      <canvas class="fire-surface__field" data-fire-surface="water" aria-hidden="true"></canvas>
+      <div class="fire-glass fire-card fire-stack" id="studio-card">
+        <h2>Live preview</h2>
+        <p>Choose a palette for the controls or change how much of the Tide backdrop shows through.</p>
+        <button class="fire-btn fire-btn--primary" type="button" data-fire-toast="Preview is up to date"><span class="fire-btn__icon" aria-hidden="true"><svg><use href="#i-check" /></svg></span>Confirm preview</button>
+      </div>
+    </article>
+  </div>
+</main>
+<script src="js/sprite.js"></script><script src="../dist/fire.js"></script><script src="js/studio.js"></script>
+</body></html>

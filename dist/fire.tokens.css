@@ -1,0 +1,313 @@
+/*!
+ * Fire UI v1.0.0 — round, glassy, elemental UI for web, app and iOS.
+ * MIT © 2026 Isaiah Agi · github.com/isaiahagi/fire-ui
+ * Generated file — edit packages/core/src/*.css instead.
+ */
+/* ==========================================================================
+   Fire UI · tokens
+   Single source of truth. Everything else composes these variables.
+   Set them on :root, or on any subtree to re-theme it locally.
+   ========================================================================== */
+
+:root {
+  /* ---------- Type ------------------------------------------------------ */
+  --fire-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --fire-font-round: ui-rounded, "SF Pro Rounded", "SF Pro Display", -apple-system,
+    "Segoe UI Variable Display", system-ui, sans-serif;
+  --fire-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code",
+    Menlo, monospace;
+
+  --fire-text-xs: 0.6875rem;   /* 11 */
+  --fire-text-sm: 0.8125rem;   /* 13 */
+  --fire-text-md: 0.9375rem;   /* 15 */
+  --fire-text-lg: 1.0625rem;   /* 17 */
+  --fire-text-xl: 1.375rem;    /* 22 */
+  --fire-text-2xl: 1.75rem;    /* 28 */
+  --fire-text-3xl: 2.25rem;    /* 36 */
+  --fire-text-4xl: 3rem;       /* 48 */
+  --fire-text-5xl: 4rem;       /* 64 */
+
+  --fire-leading-tight: 1.06;
+  --fire-leading-snug: 1.2;
+  --fire-leading-normal: 1.45;
+  --fire-leading-loose: 1.65;
+
+  --fire-tracking-display: -0.035em;
+  --fire-tracking-title: -0.02em;
+  --fire-tracking-body: -0.008em;
+  --fire-tracking-caps: 0.09em;
+
+  --fire-weight-regular: 400;
+  --fire-weight-medium: 500;
+  --fire-weight-semibold: 590;
+  --fire-weight-bold: 700;
+
+  /* ---------- Space (4pt grid) ----------------------------------------- */
+  --fire-space-0: 0;
+  --fire-space-1: 0.25rem;  /* 4  */
+  --fire-space-2: 0.5rem;   /* 8  */
+  --fire-space-3: 0.75rem;  /* 12 */
+  --fire-space-4: 1rem;     /* 16 */
+  --fire-space-5: 1.25rem;  /* 20 */
+  --fire-space-6: 1.5rem;   /* 24 */
+  --fire-space-8: 2rem;     /* 32 */
+  --fire-space-10: 2.5rem;  /* 40 */
+  --fire-space-12: 3rem;    /* 48 */
+  --fire-space-16: 4rem;    /* 64 */
+  --fire-space-20: 5rem;    /* 80 */
+  --fire-space-24: 6rem;    /* 96 */
+
+  /* ---------- Radius · round by default -------------------------------- */
+  --fire-radius-xs: 10px;
+  --fire-radius-sm: 14px;
+  --fire-radius-md: 18px;
+  --fire-radius-lg: 24px;
+  --fire-radius-xl: 30px;
+  --fire-radius-2xl: 38px;
+  --fire-radius-3xl: 48px;
+  --fire-radius-pill: 999px;
+  --fire-radius-circle: 50%;
+  /* the radius the whole kit animates on when you theme it */
+  --fire-radius-control: var(--fire-radius-pill);
+  --fire-radius-card: var(--fire-radius-xl);
+
+  /* ---------- Motion ---------------------------------------------------- */
+  --fire-dur-instant: 90ms;
+  --fire-dur-fast: 160ms;
+  --fire-dur-base: 240ms;
+  --fire-dur-slow: 420ms;
+  --fire-dur-glacial: 900ms;
+
+  /* Apple-ish easing set */
+  --fire-ease-standard: cubic-bezier(0.32, 0.72, 0, 1);      /* iOS sheet */
+  --fire-ease-out: cubic-bezier(0.22, 1, 0.36, 1);           /* enter */
+  --fire-ease-in: cubic-bezier(0.64, 0, 0.78, 0);            /* exit  */
+  --fire-ease-spring: cubic-bezier(0.34, 1.42, 0.42, 1);     /* pop   */
+  --fire-ease-bounce: cubic-bezier(0.2, 0.9, 0.24, 1.24);    /* toggle*/
+
+  --fire-press-scale: 0.965;
+  --fire-hover-lift: -1px;
+
+  /* ---------- Depth ----------------------------------------------------- */
+  --fire-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.28);
+  --fire-shadow-sm: 0 4px 12px -4px rgb(0 0 0 / 0.35);
+  --fire-shadow-md: 0 14px 34px -14px rgb(0 0 0 / 0.5);
+  --fire-shadow-lg: 0 30px 70px -28px rgb(0 0 0 / 0.62);
+  --fire-shadow-xl: 0 60px 140px -40px rgb(0 0 0 / 0.72);
+  /* the signature Fire UI glow: tinted by the active element */
+  --fire-glow:
+    0 0 0 1px rgb(var(--fire-accent-rgb) / 0.22),
+    0 10px 34px -12px rgb(var(--fire-accent-rgb) / 0.55);
+
+  /* ---------- Glass ----------------------------------------------------- */
+  --fire-glass-blur: 26px;
+  --fire-glass-saturate: 185%;
+  --fire-glass-brightness: 108%;
+  --fire-glass-fill: linear-gradient(
+    158deg,
+    rgb(255 255 255 / 0.15) 0%,
+    rgb(255 255 255 / 0.055) 34%,
+    rgb(255 255 255 / 0.025) 62%,
+    rgb(255 255 255 / 0.075) 100%
+  );
+  --fire-glass-tint: rgb(10 12 18 / 0.34);
+  --fire-glass-edge: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.62) 0%,
+    rgb(255 255 255 / 0.1) 22%,
+    rgb(255 255 255 / 0) 48%,
+    rgb(255 255 255 / 0.06) 74%,
+    rgb(255 255 255 / 0.4) 100%
+  );
+  --fire-glass-inner:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 22px -8px rgb(255 255 255 / 0.14);
+  --fire-sheen-strength: 0.16;
+  --fire-noise-opacity: 0.035;
+
+  /* ---------- Surfaces -------------------------------------------------- */
+  --fire-canvas: #07080b;
+  --fire-canvas-2: #0b0d12;
+  --fire-surface: rgb(255 255 255 / 0.045);
+  --fire-surface-2: rgb(255 255 255 / 0.075);
+  --fire-surface-3: rgb(255 255 255 / 0.11);
+  --fire-surface-solid: #14161c;
+  --fire-hairline: rgb(255 255 255 / 0.1);
+  --fire-hairline-strong: rgb(255 255 255 / 0.18);
+
+  --fire-text: rgb(255 255 255 / 0.94);
+  --fire-text-secondary: rgb(255 255 255 / 0.62);
+  --fire-text-tertiary: rgb(255 255 255 / 0.4);
+  --fire-text-on-accent: #fffaf5;
+
+  /* ---------- Status ---------------------------------------------------- */
+  --fire-success: #34d399;
+  --fire-success-rgb: 52 211 153;
+  --fire-warning: #fbbf24;
+  --fire-warning-rgb: 251 191 36;
+  --fire-danger: #ff5a5f;
+  --fire-danger-rgb: 255 90 95;
+  --fire-info: #5ac8fa;
+  --fire-info-rgb: 90 200 250;
+
+  /* ---------- Element · Ember (default) --------------------------------- */
+  --fire-accent: #ff7a3d;
+  --fire-accent-rgb: 255 122 61;
+  --fire-accent-2: #ff2d55;
+  --fire-accent-2-rgb: 255 45 85;
+  --fire-accent-3: #ffc46b;
+  --fire-accent-3-rgb: 255 196 107;
+  --fire-accent-soft: rgb(255 122 61 / 0.16);
+  --fire-accent-ink: #1a0a05;
+  --fire-accent-gradient: linear-gradient(
+    135deg,
+    var(--fire-accent-3) 0%,
+    var(--fire-accent) 42%,
+    var(--fire-accent-2) 100%
+  );
+  --fire-element-rgb: 255 122 61;
+
+  /* focus ring */
+  --fire-focus-ring: 0 0 0 2px var(--fire-canvas), 0 0 0 4px rgb(var(--fire-accent-rgb) / 0.85);
+
+  --fire-z-sheet: 900;
+  --fire-z-toast: 1000;
+  --fire-z-tooltip: 1100;
+  --fire-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --fire-safe-top: env(safe-area-inset-top, 0px);
+}
+
+/* ==========================================================================
+   Elements — swap the palette, keep the shape language.
+   data-fire-element="ember | tide | aurora | glass | ash"
+   ========================================================================== */
+
+[data-fire-element="tide"] {
+  --fire-accent: #35c9ff;
+  --fire-accent-rgb: 53 201 255;
+  --fire-accent-2: #0a6bff;
+  --fire-accent-2-rgb: 10 107 255;
+  --fire-accent-3: #b9f2ff;
+  --fire-accent-3-rgb: 185 242 255;
+  --fire-accent-soft: rgb(53 201 255 / 0.16);
+  --fire-accent-ink: #03141f;
+  --fire-element-rgb: 53 201 255;
+}
+
+[data-fire-element="aurora"] {
+  --fire-accent: #9b6cff;
+  --fire-accent-rgb: 155 108 255;
+  --fire-accent-2: #21e6c1;
+  --fire-accent-2-rgb: 33 230 193;
+  --fire-accent-3: #d6c6ff;
+  --fire-accent-3-rgb: 214 198 255;
+  --fire-accent-soft: rgb(155 108 255 / 0.17);
+  --fire-accent-ink: #0d0520;
+  --fire-element-rgb: 155 108 255;
+}
+
+[data-fire-element="glass"] {
+  --fire-accent: #e9eef7;
+  --fire-accent-rgb: 233 238 247;
+  --fire-accent-2: #9aa7bd;
+  --fire-accent-2-rgb: 154 167 189;
+  --fire-accent-3: #ffffff;
+  --fire-accent-3-rgb: 255 255 255;
+  --fire-accent-soft: rgb(233 238 247 / 0.12);
+  --fire-accent-ink: #0a0c10;
+  --fire-element-rgb: 214 224 240;
+  --fire-glass-saturate: 130%;
+}
+
+[data-fire-element="ash"] {
+  --fire-accent: #c8cdd6;
+  --fire-accent-rgb: 200 205 214;
+  --fire-accent-2: #7b828f;
+  --fire-accent-2-rgb: 123 130 143;
+  --fire-accent-3: #eef1f5;
+  --fire-accent-3-rgb: 238 241 245;
+  --fire-accent-soft: rgb(200 205 214 / 0.12);
+  --fire-accent-ink: #0a0c10;
+  --fire-element-rgb: 176 183 194;
+}
+
+/* Recompute derived values at a nested theme boundary as well as the root. */
+[data-fire-element] {
+  --fire-accent-gradient: linear-gradient(135deg, var(--fire-accent-3), var(--fire-accent) 42%, var(--fire-accent-2));
+  --fire-focus-ring: 0 0 0 2px var(--fire-canvas), 0 0 0 4px rgb(var(--fire-accent-rgb) / 0.85);
+}
+
+/* ==========================================================================
+   Schemes
+   ========================================================================== */
+
+[data-fire-scheme="light"] {
+  --fire-canvas: #f2f3f7;
+  --fire-canvas-2: #e9ebf1;
+  --fire-surface: rgb(255 255 255 / 0.62);
+  --fire-surface-2: rgb(255 255 255 / 0.84);
+  --fire-surface-3: rgb(255 255 255 / 0.94);
+  --fire-surface-solid: #ffffff;
+  --fire-hairline: rgb(10 12 18 / 0.09);
+  --fire-hairline-strong: rgb(10 12 18 / 0.16);
+  --fire-text: rgb(12 14 20 / 0.93);
+  --fire-text-secondary: rgb(12 14 20 / 0.6);
+  --fire-text-tertiary: rgb(12 14 20 / 0.38);
+  --fire-glass-fill: linear-gradient(
+    158deg,
+    rgb(255 255 255 / 0.82) 0%,
+    rgb(255 255 255 / 0.58) 40%,
+    rgb(255 255 255 / 0.5) 70%,
+    rgb(255 255 255 / 0.72) 100%
+  );
+  --fire-glass-tint: rgb(255 255 255 / 0.42);
+  --fire-glass-edge: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.95) 0%,
+    rgb(255 255 255 / 0.35) 26%,
+    rgb(255 255 255 / 0.05) 52%,
+    rgb(255 255 255 / 0.4) 78%,
+    rgb(255 255 255 / 0.9) 100%
+  );
+  --fire-glass-inner:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(10 12 18 / 0.05),
+    inset 0 0 22px -8px rgb(255 255 255 / 0.7);
+  --fire-shadow-xs: 0 1px 2px rgb(16 20 30 / 0.08);
+  --fire-shadow-sm: 0 6px 16px -6px rgb(16 20 30 / 0.16);
+  --fire-shadow-md: 0 18px 40px -18px rgb(16 20 30 / 0.24);
+  --fire-shadow-lg: 0 34px 80px -30px rgb(16 20 30 / 0.28);
+  --fire-sheen-strength: 0.5;
+  --fire-noise-opacity: 0.02;
+  --fire-text-on-accent: #fff;
+}
+
+/* ==========================================================================
+   Shape modes — round() the whole kit
+   ========================================================================== */
+
+[data-fire-shape="round"] {
+  --fire-radius-control: var(--fire-radius-pill);
+  --fire-radius-card: var(--fire-radius-2xl);
+}
+[data-fire-shape="soft"] {
+  --fire-radius-control: var(--fire-radius-md);
+  --fire-radius-card: var(--fire-radius-lg);
+}
+[data-fire-shape="square"] {
+  --fire-radius-control: 12px;
+  --fire-radius-card: 16px;
+}
+
+/* Reduced motion: kill the theatre, keep the hierarchy. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fire-dur-instant: 1ms;
+    --fire-dur-fast: 1ms;
+    --fire-dur-base: 1ms;
+    --fire-dur-slow: 1ms;
+    --fire-dur-glacial: 1ms;
+  }
+}

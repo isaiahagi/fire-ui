@@ -1,0 +1,30 @@
+{
+  "name": "fire-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fire UI — a round, Apple-inspired design system of liquid glass, fire and water surfaces for web, app and iOS.",
+  "license": "MIT",
+  "author": "Isaiah Agi (isaiahagi)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "typecheck": "tsc -p examples/typescript/tsconfig.json",
+    "check": "npm run build && npm run typecheck",
+    "test": "node --test"
+  },
+  "keywords": [
+    "design-system",
+    "ui-kit",
+    "liquid-glass",
+    "glassmorphism",
+    "apple",
+    "swiftui",
+    "react",
+    "css"
+  ],
+  "devDependencies": {
+    "lucide-static": "1.87.0",
+    "typescript": "^5.6.3"
+  }
+}
