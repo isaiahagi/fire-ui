@@ -14,6 +14,10 @@ npm run dev
 
 Open <http://127.0.0.1:4173/>. The showcase includes a component gallery, live glass controls, a desktop webview example, and an iOS-style browser preview.
 
+### Copy a component
+
+Open the [local catalog](http://127.0.0.1:4173/demo/catalog.html) after starting the dev server. Filter by keyword or category, try the live examples, and copy either **HTML** or an **Agent prompt**. Select a component to update the URL with a shareable link. Each recipe lists what it needs from the kit.
+
 ## Use the kit
 
 Copy `dist/fire.css` and `dist/fire.js` into your project, or use `dist/fire.tokens.css` if you already have base styles. The web runtime has no external dependencies.
