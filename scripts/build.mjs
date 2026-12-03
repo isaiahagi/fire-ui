@@ -39,6 +39,10 @@ function stripComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, (m) => (m.includes("!") ? m : ""));
 }
 
+async function readCss(file) {
+  return (await readFile(path.join(core, file), "utf8")).replace(/\r\n/g, "\n");
+}
+
 async function main() {
   await import("./icons.mjs");
   await mkdir(dist, { recursive: true });
@@ -47,7 +51,7 @@ async function main() {
   for (const file of ORDER) {
     const full = path.join(core, file);
     if (!existsSync(full)) throw new Error(`Missing source: ${file}`);
-    const css = await readFile(full, "utf8");
+    const css = await readCss(file);
     parts.push(`/* ---- ${file} ---- */\n${css.trim()}\n`);
   }
 
@@ -55,7 +59,7 @@ async function main() {
   await writeFile(path.join(dist, "fire.css"), full, "utf8");
 
   // tokens-only build (for projects that only want variables)
-  const tokens = banner + (await readFile(path.join(core, "tokens.css"), "utf8"));
+  const tokens = banner + (await readCss("tokens.css"));
   await writeFile(path.join(dist, "fire.tokens.css"), tokens, "utf8");
 
   // compact build: comments stripped, indentation collapsed
