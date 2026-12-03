@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 // Only files meant for the website. No git metadata, dev scripts, or credentials.
 const files = [
   "LICENSE", "README.md", "SKILL.md",
-  "brand/fire-ui.svg", "docs/design-research.md", "docs/roadmap.md",
+  "brand/fire-ui.svg", "docs/design-research.md", "docs/roadmap.md", "docs/publishing.md",
   "skills/fire-ui/SKILL.md", "skills/fire-ui/references/recipes.md",
   "demo/index.html", "demo/catalog.html", "demo/app.html", "demo/ios.html",
   "demo/demo.css", "demo/catalog.css", "demo/LUCIDE-LICENSE.md",
