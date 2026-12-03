@@ -3,7 +3,7 @@
  * Drives headless Edge/Chrome over the DevTools protocol using only Node built-ins.
  *
  *   node scripts/shot.mjs <url> <out.png> [--w=1440] [--h=1020] [--dpr=1] [--wait=1500]
- *                        [--eval="expr"] [--scroll=800] [--mobile]
+ *                        [--before="expr"] [--key=ArrowDown] [--eval="expr"] [--scroll=800] [--mobile]
  *
  * Prints console errors, failed requests and the result of --eval.
  */
@@ -195,15 +195,26 @@ try {
   });
   console.log("health:", report.result.value);
 
-  if (opt.eval) {
+  async function evaluate(expression) {
     const r = await send("Runtime.evaluate", {
-      expression: String(opt.eval),
+      expression: String(expression),
       returnByValue: true,
       awaitPromise: true,
     });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
-    console.log("eval:", JSON.stringify(r.result.value ?? r.result.description));
+    return r.result.value ?? r.result.description;
   }
+
+  if (opt.before) await evaluate(opt.before);
+  if (opt.key) {
+    const codes = { Tab: 9, Enter: 13, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
+    const key = String(opt.key);
+    if (!Object.hasOwn(codes, key)) throw new Error(`Unsupported smoke-test key: ${key}`);
+    for (const type of ["rawKeyDown", "keyUp"]) {
+      await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: codes[key] });
+    }
+  }
+  if (opt.eval) console.log("eval:", JSON.stringify(await evaluate(opt.eval)));
 
   const shot = await send("Page.captureScreenshot", {
     format: "png",
